@@ -711,7 +711,7 @@
     <button id="theme-toggle" class="tool-btn" data-i18n-aria="switchTheme">🌗</button>
     <button id="vinyl-toggle" class="tool-btn" data-i18n-title="vinylToggleTitle" data-i18n-aria="vinylToggleAria">💿</button>
     <button id="fs-toggle" class="tool-btn" data-i18n-title="fsToggleTitle" data-i18n-aria="fsToggleAria">⛶</button>
-    <label id="lang-toggle" class="tool-btn" title="Language / 语言">🌐<select id="lang-select" aria-label="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português (Brasil)</option><option value="vi">Tiếng Việt</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="th">ไทย</option></select></label>
+    <label id="lang-toggle" class="tool-btn" title="Language / 语言">🌐<select id="lang-select" aria-label="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português (Brasil)</option><option value="vi">Tiếng Việt</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="th">ไทย</option><option value="tr">Türkçe</option></select></label>
   </div>
   <div class="np">
   <div id="art-wrap" class="art-wrap">
@@ -1275,6 +1275,40 @@
       pageViews: n => `ยอดเข้าชม: ${n}`,
       artistPlayCount: (name, n) => `${name} · เล่น ${n} ครั้ง`,
     },
+    tr: {
+      docTitleIdle: 'Şu An Çalınan ♪',
+      moreSettings: 'Diğer ayarlar', expandSettings: 'Ayarları genişlet',
+      switchTheme: 'Temayı değiştir',
+      vinylToggleTitle: 'Plak / Kare', vinylToggleAria: 'Plak/Kare',
+      fsToggleTitle: 'Sürükleyici / Tam ekran modu', fsToggleAria: 'Sürükleyici tam ekran modu',
+      themeAuto: 'Ortam', themeLight: 'Açık', themeTitlePrefix: 'Tema: ', themeTitleSuffix: ' (değiştirmek için tıklayın)',
+      previewAria: '30 sn önizleme', previewTitle: '30 saniyelik önizleme (iTunes üzerinden)',
+      recentPlays: 'Son Dinlenenler', colTitle: 'Başlık', colAlbum: 'Albüm', colArtist: 'Sanatçı', col30d: '30 gün',
+      comments: 'Yorumlar', namePlaceholder: 'Ad', textPlaceholder: 'Bir şeyler yazın…', send: 'Gönder',
+      noComments: 'Henüz yorum yok, ilk yorumu siz yapın', anonymous: 'Anonim',
+      topArtists: 'En İyi 10 Sanatçı (Tüm Zamanlar)', topArtistsUpdated: t => `Güncellendi · ${t}`,
+      reactionsHint: 'Beğendiyseniz ❤️ simgesine dokunun',
+      visitorCountTitle: 'Her tarayıcı bir kez sayılır; önbelleği temizlemek, tarayıcı değiştirmek veya gizli pencere yeniden sayılır',
+      poweredByPrefix: 'Altyapı: ', poweredBySuffix: '',
+      justNow: 'az önce', minutesAgo: n => `${n} dk önce`, hoursAgo: n => `${n} sa önce`, daysAgo: n => `${n} gün önce`,
+      unknownTrack: 'Bilinmeyen Şarkı', nowPlaying: 'Şu An Çalınan', paused: 'Duraklatıldı',
+      lastPlayed: t => `Son çalınan · ${t}`, recentlyPlayed: 'Son çalınanlar',
+      updating: 'Güncelleniyor…',
+      sourceNetease: 'NetEase Cloud Music', sourceQQ: 'QQ Music', sourceKugou: 'Kugou Music', sourceLRCLIB: 'LRCLIB',
+      sourceKuwo: 'Kuwo Music', sourceMigu: 'Migu Music', sourceSoda: 'Soda Music', sourceLocalFile: 'yerel şarkı sözü dosyası', sourceLX: 'LX Music',
+      coverLyricsVia: s => `Kapak ve şarkı sözleri: ${s}`, coverVia: s => `Kapak: ${s}`, lyricsVia: s => `Şarkı sözleri: ${s}`,
+      playedNTimes: n => `Son 30 günde ${n} dinleme`,
+      hoursMins: (h, m) => `${h} sa ${m} dk`, minsOnly: m => `${m} dk`, approx: '~ ',
+      todayStat: (count, dur) => `Bugün · ${count} şarkı · ${dur}`,
+      earlier: 'Daha önce',
+      nothingPlaying: 'Çalan bir şey yok', quietRightNow: 'Şu an ortalık sessiz',
+      noSyncedLyrics: 'Eşzamanlı şarkı sözü yok',
+      notConfigured: 'Sayfa ayarlanmamış: URL’de ?user=<ListenBrainz kullanıcı adı> olmalı',
+      noListensYet: 'Henüz dinleme geçmişi yok',
+      connectingRetry: 'Bağlanıyor… otomatik olarak yeniden denenecek', connecting: 'Bağlanıyor…',
+      pageViews: n => `Sayfa görüntüleme: ${n}`,
+      artistPlayCount: (name, n) => `${name} · ${n} dinleme`,
+    },
     en: {
       docTitleIdle: 'Now Playing ♪',
       moreSettings: 'More settings', expandSettings: 'Expand settings',
@@ -1309,13 +1343,13 @@
     },
   };
   const LANG_KEY = 'npLang';
-  const LANGS = ['en', 'zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th'];
-  const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de', it: 'it', pt: 'pt-BR', vi: 'vi', ru: 'ru', uk: 'uk', th: 'th' };
+  const LANGS = ['en', 'zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr'];
+  const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de', it: 'it', pt: 'pt-BR', vi: 'vi', ru: 'ru', uk: 'uk', th: 'th', tr: 'tr' };
   // 浏览器语言标签对到页面语言:繁体看 Hant 或港澳台地区,其余中文算简体;认不出来返回 null。
   function langFor(tag) {
     const l = String(tag || '').toLowerCase();
     if (l === 'zh' || l.startsWith('zh-')) return /-hant\b|-(tw|hk|mo)\b/.test(l) && !/-hans\b/.test(l) ? 'zh-Hant' : 'zh';
-    for (const code of ['ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'en']) if (l === code || l.startsWith(code + '-')) return code;
+    for (const code of ['ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr', 'en']) if (l === code || l.startsWith(code + '-')) return code;
     return null;
   }
   // 记住的选择优先;否则按浏览器首选语言列表逐个找,都不认识就用英文。
