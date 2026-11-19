@@ -61,6 +61,7 @@
   html:lang(ja) body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Helvetica Neue", sans-serif; }
   html:lang(ko) body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Helvetica Neue", sans-serif; }
   html:lang(th) body { font-family: -apple-system, BlinkMacSystemFont, "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+  html:lang(hi) body { font-family: -apple-system, BlinkMacSystemFont, "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
   /* 🌐 是一个盖着透明下拉框的按钮,点开就是系统的语言列表;16px 免得 iOS 点开时放大页面。 */
   #lang-toggle { position: relative; cursor: pointer; }
   #lang-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; border: 0; -webkit-appearance: none; appearance: none; }
@@ -810,7 +811,7 @@
     <button id="theme-toggle" class="tool-btn" data-i18n-aria="switchTheme">🌗</button>
     <button id="vinyl-toggle" class="tool-btn" data-i18n-title="vinylToggleTitle" data-i18n-aria="vinylToggleAria">💿</button>
     <button id="fs-toggle" class="tool-btn" data-i18n-title="fsToggleTitle" data-i18n-aria="fsToggleAria">⛶</button>
-    <label id="lang-toggle" class="tool-btn" title="Language / 语言">🌐<select id="lang-select" aria-label="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português (Brasil)</option><option value="vi">Tiếng Việt</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="th">ไทย</option><option value="tr">Türkçe</option></select></label>
+    <label id="lang-toggle" class="tool-btn" title="Language / 语言">🌐<select id="lang-select" aria-label="Language / 语言"><option value="en">English</option><option value="zh">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português (Brasil)</option><option value="vi">Tiếng Việt</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option></select></label>
   </div>
   <div class="np">
   <div id="art-wrap" class="art-wrap">
@@ -1436,6 +1437,40 @@
       pageViews: n => `Sayfa görüntüleme: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} dinleme`,
     },
+    hi: {
+      docTitleIdle: 'अभी चल रहा है ♪',
+      moreSettings: 'अधिक सेटिंग', expandSettings: 'सेटिंग विस्तारित करें',
+      switchTheme: 'थीम बदलें',
+      vinylToggleTitle: 'विनाइल / चौकोर', vinylToggleAria: 'विनाइल/चौकोर',
+      fsToggleTitle: 'इमर्सिव / फ़ुल स्क्रीन मोड', fsToggleAria: 'इमर्सिव फ़ुल स्क्रीन मोड',
+      themeAuto: 'ऐम्बिएंट', themeLight: 'हल्का', themeTitlePrefix: 'थीम : ', themeTitleSuffix: ' (बदलने के लिए क्लिक करें)',
+      previewAria: '30 से॰ प्रीव्यू', previewTitle: '30 सेकंड का प्रीव्यू (iTunes से)',
+      recentPlays: 'हाल ही में चलाए गए', colTitle: 'शीर्षक', colAlbum: 'ऐल्बम', colArtist: 'कलाकार', col30d: '30 दिन',
+      comments: 'टिप्पणियाँ', namePlaceholder: 'नाम', textPlaceholder: 'कुछ लिखें…', send: 'भेजें',
+      noComments: 'अभी कोई टिप्पणी नहीं, पहली टिप्पणी आप करें', anonymous: 'अनाम',
+      topArtists: 'टॉप 10 कलाकार (अब तक)', topArtistsUpdated: t => `अपडेट किया गया · ${t}`,
+      reactionsHint: 'पसंद आए तो ❤️ पर टैप करें',
+      visitorCountTitle: 'हर ब्राउज़र एक बार गिना जाता है। कैश साफ़ करने, ब्राउज़र बदलने या प्राइवेट विंडो में फिर से गिना जाता है',
+      poweredByPrefix: '', poweredBySuffix: ' द्वारा संचालित',
+      justNow: 'अभी-अभी', minutesAgo: n => `${n} मि॰ पहले`, hoursAgo: n => `${n} घं॰ पहले`, daysAgo: n => `${n} दिन पहले`,
+      unknownTrack: 'अज्ञात गीत', nowPlaying: 'अभी चल रहा है', paused: 'पॉज़ किया गया',
+      lastPlayed: t => `पिछली बार चलाया गया · ${t}`, recentlyPlayed: 'हाल ही में चलाए गए',
+      updating: 'अपडेट हो रहा है…',
+      sourceNetease: 'NetEase Cloud Music', sourceQQ: 'QQ Music', sourceKugou: 'Kugou Music', sourceLRCLIB: 'LRCLIB',
+      sourceKuwo: 'Kuwo Music', sourceMigu: 'Migu Music', sourceSoda: 'Soda Music', sourceLocalFile: 'लोकल बोल फ़ाइल', sourceLX: 'LX Music',
+      coverLyricsVia: s => `कवर और गीत के बोल : ${s}`, coverVia: s => `कवर : ${s}`, lyricsVia: s => `गीत के बोल : ${s}`,
+      playedNTimes: n => `पिछले 30 दिनों में ${n} बार सुना गया`,
+      hoursMins: (h, m) => `${h} घं॰ ${m} मि॰`, minsOnly: m => `${m} मि॰`, approx: '~ ',
+      todayStat: (count, dur) => `आज · ${count} गीत · ${dur}`,
+      earlier: 'पहले',
+      nothingPlaying: 'कुछ नहीं चल रहा', quietRightNow: 'अभी सब शांत है',
+      noSyncedLyrics: 'सिंक बोल नहीं हैं',
+      notConfigured: 'पेज सेट अप नहीं है : URL में ?user=<ListenBrainz यूज़रनेम> होना चाहिए',
+      noListensYet: 'अभी सुनने की हिस्ट्री नहीं है',
+      connectingRetry: 'कनेक्ट हो रहा है… अपने-आप फिर कोशिश होगी', connecting: 'कनेक्ट हो रहा है…',
+      pageViews: n => `पेज व्यू : ${n}`,
+      artistPlayCount: (name, n) => `${name} · ${n} प्ले`,
+    },
     en: {
       docTitleIdle: 'Now Playing ♪',
       moreSettings: 'More settings', expandSettings: 'Expand settings',
@@ -1472,13 +1507,14 @@
     },
   };
   const LANG_KEY = 'npLang';
-  const LANGS = ['en', 'zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr'];
-  const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de', it: 'it', pt: 'pt-BR', vi: 'vi', ru: 'ru', uk: 'uk', th: 'th', tr: 'tr' };
-  // 浏览器语言标签对到页面语言:繁体看 Hant 或港澳台地区,其余中文算简体;认不出来返回 null。
+  const LANGS = ['en', 'zh', 'zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr', 'hi'];
+  const HTML_LANG = { en: 'en', zh: 'zh-CN', 'zh-Hant': 'zh-Hant', ja: 'ja', ko: 'ko', es: 'es', fr: 'fr', de: 'de', it: 'it', pt: 'pt-BR', vi: 'vi', ru: 'ru', uk: 'uk', th: 'th', tr: 'tr', hi: 'hi' };
+  // 浏览器语言标签对到页面语言:繁体看 Hant 或港澳台地区,其余中文算简体;罗马字印地语(hi-Latn)不归印地语;认不出来返回 null。
   function langFor(tag) {
     const l = String(tag || '').toLowerCase();
     if (l === 'zh' || l.startsWith('zh-')) return /-hant\b|-(tw|hk|mo)\b/.test(l) && !/-hans\b/.test(l) ? 'zh-Hant' : 'zh';
-    for (const code of ['ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr', 'en']) if (l === code || l.startsWith(code + '-')) return code;
+    if (l === 'hi-latn' || l.startsWith('hi-latn-')) return null;
+    for (const code of ['ja', 'ko', 'es', 'fr', 'de', 'it', 'pt', 'vi', 'ru', 'uk', 'th', 'tr', 'hi', 'en']) if (l === code || l.startsWith(code + '-')) return code;
     return null;
   }
   // 记住的选择优先;否则按浏览器首选语言列表逐个找,都不认识就用英文。
