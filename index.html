@@ -435,7 +435,8 @@
      轻微放大(1.02,左对齐排版下从行首往右生长,transform-origin 用 left)。
      配合 .lyrics 已有的顶部/底部渐隐遮罩,读起来像"聚焦在当前句"。 */
   .lyrics { text-align: left; } /* AM 歌词是左对齐排版,盖掉 .card 的全局 center */
-  .lrc-line { --d: 6; padding: 10px 0;
+  /* 右边留 2%:当前句从左边放大 1.02 倍,占满整行的句子不留边会被 .lyrics 切掉右缘。窄屏那条 padding 同样要留。 */
+  .lrc-line { --d: 6; padding: 10px 2% 10px 0;
     transform-origin: left center; /* 写在这里而不是 .active 上:去掉 .active 时原点不能跳回正中,否则还没缩回去的那句会左移、被 .lyrics 切掉 */
     transition: opacity .3s ease, transform .3s ease, filter .3s ease;
     opacity: max(.35, calc(.55 - var(--d) * .05));
@@ -809,7 +810,7 @@
     /* 手机上歌词框只有 160px 高,30px 的桌面档字号一屏只装得下两行,退回小一档。 */
     .lrc-main { font-size: 22px; line-height: 1.4; }
     .lrc-tr { font-size: 16px; }
-    .lrc-line { padding: 6px 0; }
+    .lrc-line { padding: 6px 2% 6px 0; }
     .history { max-height: 220px; }
     .history-wrap:not(.hidden) + .top-artists-wrap { margin-top: 16px; padding-top: 14px; }
     .secondary:has(.history-wrap:not(.hidden), .top-artists-wrap:not(.hidden)) .comments-wrap { margin-top: 16px; padding-top: 14px; }
