@@ -262,10 +262,13 @@
   h1 {
     font-size: 30px; font-weight: 300; letter-spacing: 1.5px; line-height: 1.3; margin-bottom: 8px;
     overflow-wrap: anywhere;
-    min-height: calc(30px * 1.3 * 2); /* 预留两行高度,缓存标题与实时标题行数不同时不再挤动下方内容 */
   }
-  .artist { font-size: 18px; color: #c8cdd6; margin-bottom: 4px; overflow-wrap: anywhere; }
-  .album { font-size: 14px; color: #8a91a0; overflow-wrap: anywhere; }
+  /* 歌名 / 歌手 / 专辑整块预留「两行歌名 + 一行歌手 + 一行专辑」的高度,歌名只有一行时空出来的那行落在专辑下面,
+     换歌时下方内容不挪位。歌手、专辑写死行高:normal 会随字体(中文 / 拉丁 / 泰文)变,预留就对不准了。
+     改这里的字号、行高、间距要连 min-height 一起改。 */
+  .names { min-height: calc(30px * 1.3 * 2 + 8px + 18px * 1.4 + 4px + 14px * 1.4); }
+  .artist { font-size: 18px; line-height: 1.4; color: #c8cdd6; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .album { font-size: 14px; line-height: 1.4; color: #8a91a0; overflow-wrap: anywhere; }
   .progress { width: 100%; margin-top: 22px; display: none; }
   .progress.show { display: block; }
   .bar { position: relative; height: 4px; border-radius: 999px; background: rgba(255,255,255,.14); }
@@ -532,7 +535,8 @@
   .c-name { font-size: var(--fs-caption); font-weight: 700; color: #c8cdd6; }
   .c-time { font-size: var(--fs-micro); color: #6b7280; }
   .c-text { font-size: var(--fs-body); color: #dfe2e7; margin-top: 2px; overflow-wrap: anywhere; }
-  .comment-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  /* 三样始终一行、等高(stretch):输入框让出宽度,「发送」按文字宽度、不换行。 */
+  .comment-form { display: flex; gap: 8px; }
   .comment-name-input, .comment-text {
     padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
     background: rgba(255,255,255,.06); color: #f5f6f8; font-size: var(--fs-body); font-family: inherit;
@@ -542,18 +546,22 @@
      下实测 63.0px(同字体栈量的),溢出 5px。英文占位 Name 只有 35.3px,所以只有中文界面
      露馅。104px 给到 78px 内容区,余量 15px —— 换成全角「昵称（可选）」(68.7px)也放得下,
      但英文若改成 Nickname (optional)(122px)就装不下了,改文案前先量一遍。
-     表单是 flex-wrap,窄屏放不下会换行,不会把输入框挤扁。 */
+     手机上收到 90px、内边距减到 10px,更长的占位文字(日文)用省略号收尾。 */
   .comment-name-input { width: 104px; flex-shrink: 0; }
-  .comment-text { flex: 1 1 160px; min-width: 0; }
+  .comment-text { flex: 1 1 0; min-width: 0; }
+  .comment-name-input, .comment-text { text-overflow: ellipsis; }
   .comment-name-input::placeholder, .comment-text::placeholder { color: #6b7280; }
   .comment-name-input:focus, .comment-text:focus { outline: none; border-color: color-mix(in srgb, var(--accent, #fff) 50%, transparent); }
   .comment-submit {
-    flex-shrink: 0; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
+    flex-shrink: 0; padding: 0 16px; white-space: nowrap; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
     background: rgba(255,255,255,.08); color: #eef0f4; font-size: var(--fs-body); font-weight: 600; cursor: pointer;
     transition: background .2s ease;
   }
   .comment-submit:hover { background: rgba(255,255,255,.16); }
   .comment-submit:disabled { opacity: .5; cursor: default; }
+  .comment-error { margin-top: 8px; padding-left: 4px; font-size: var(--fs-caption); color: #ff9a90; }
+  /* 重发途中先隐去(占位不变):又失败时它重新出现,看得出是新的一次。 */
+  .comment-form:has(.comment-submit:disabled) + .comment-error { visibility: hidden; }
   /* ---- 历史播放 Top10 歌手(新增,同天现象是后挪到 .np 里、播放链接行
      .links 之后——原来挂在 .side 里、留言墙之后,用户要求换到左侧播放区下方)。数据来自
      采集器一天推一次的 Last.fm 全时段(overall)播放榜(见 collector/topartists.go),不
@@ -649,6 +657,7 @@
   :root[data-theme="light"] .comment-name-input,
   :root[data-theme="light"] .comment-text,
   :root[data-theme="light"] .comment-submit { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.12); color: #1c1f26; }
+  :root[data-theme="light"] .comment-error { color: #c0392b; }
   :root[data-theme="light"] .comment-submit:hover { background: rgba(0,0,0,.1); }
   :root[data-theme="light"] .history-wrap:not(.hidden) + .top-artists-wrap { border-top-color: rgba(0,0,0,.1); }
   :root[data-theme="light"] .top-artists-title,
@@ -671,6 +680,7 @@
   :root[data-immersive] .art-wrap { width: min(40vh, 360px); height: min(40vh, 360px); }
   :root[data-immersive] h1 { font-size: clamp(24px, 3.4vw, 40px); }
   :root[data-immersive] .artist { font-size: clamp(15px, 1.8vw, 22px); }
+  :root[data-immersive] .names { min-height: calc(30px * 1.3 * 2 + 8px + clamp(15px, 1.8vw, 22px) * 1.4 + 4px); } /* 专辑不显示 */
   :root[data-immersive] .lyrics.show { height: min(52vh, 560px); }
   :root[data-immersive] .lrc-main { font-size: clamp(20px, 2.3vw, 32px); line-height: 1.4; }
   :root[data-immersive] .lrc-tr { font-size: clamp(16px, 1.7vw, 22px); }
@@ -680,11 +690,17 @@
     :root[data-immersive] .card.hero.two-col .art-wrap { width: min(40vh, 400px); height: min(40vh, 400px); }
     :root[data-immersive] .card.hero.two-col .lyrics.show { height: min(58vh, 620px); }
   }
+  /* 沉浸模式里唱片离页面顶端只有 3vh:窄屏、矮屏(横过来的手机)也只抬到 24°,理由同下面移动端那条。 */
+  @media (max-width: 819px), (max-height: 500px) {
+    :root[data-immersive] .art-wrap.vinyl:not(.playing) .tonearm { transform: rotate(24deg); }
+  }
   /* ---- 移动端(≤600px)布局收紧:更小内边距/间距 + 响应式封面,让首屏尽量容下封面+信息+歌词开头 ---- */
   @media (max-width: 600px) {
     body { padding: max(12px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)); }
     .card { padding: 22px 16px 20px; border-radius: 22px; }
     .art-wrap { width: min(210px, 58vw); height: min(210px, 58vw); margin: 0 auto 16px; }
+    /* 唱片离页面顶端只有 34px,抬到 42° 时唱臂左端会伸出页面;24° 仍离开盘面。 */
+    .art-wrap.vinyl:not(.playing) .tonearm { transform: rotate(24deg); }
     .status { margin-bottom: 12px; }
     h1 { font-size: 24px; }
     .artist { font-size: 17px; }
@@ -698,6 +714,9 @@
     .history-wrap:not(.hidden) + .top-artists-wrap { margin-top: 16px; padding-top: 14px; }
     .secondary:has(.history-wrap:not(.hidden), .top-artists-wrap:not(.hidden)) .comments-wrap { margin-top: 16px; padding-top: 14px; }
     .comments { max-height: 160px; }
+    .comment-name-input { width: 90px; }
+    .comment-name-input, .comment-text { padding: 8px 10px; }
+    .comment-submit { padding: 0 14px; }
     .meta { margin-top: 16px; }
   }
   .hidden { display: none !important; }
@@ -730,9 +749,11 @@
     <span id="status-text" data-i18n="connecting">加载中…</span>
     <span id="device-icon" class="device-icon"></span>
   </div>
-  <h1 id="title">…</h1>
-  <div id="artist" class="artist"></div>
-  <div id="album" class="album"></div>
+  <div class="names">
+    <h1 id="title">…</h1>
+    <div id="artist" class="artist"></div>
+    <div id="album" class="album"></div>
+  </div>
   <div id="progress" class="progress">
     <div class="bar"><div id="bar-fill" class="bar-fill"><span class="bar-fill-clip"><span class="bar-pulse"></span></span></div></div>
     <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
@@ -793,6 +814,7 @@
       <input id="comment-text" class="comment-text" type="text" data-i18n-placeholder="textPlaceholder" placeholder="留句话…" maxlength="200" required>
       <button id="comment-submit" class="comment-submit" type="submit" data-i18n="send">发送</button>
     </form>
+    <div id="comment-error" class="comment-error hidden" role="alert" data-i18n="commentFailed">没发出去，请重试</div>
   </div>
   <div class="reactions-footer" id="reactions-footer">
     <div id="reactions" class="reactions"></div>
@@ -864,7 +886,8 @@
       noSyncedLyrics: '暂无同步歌词',
       notConfigured: '页面未配置：URL 需带 ?user=<ListenBrainz用户名>',
       noListensYet: '还没有任何收听记录',
-      connectingRetry: '连接中…稍后自动重试', connecting: '连接中…',
+      connecting: '连接中…', cantConnect: '暂时连不上', retryLater: '稍后自动重试',
+      commentFailed: '没发出去，请重试',
       pageViews: n => `页面访问次数：${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} 次播放`,
     },
@@ -898,7 +921,8 @@
       noSyncedLyrics: '暫無同步歌詞',
       notConfigured: '頁面未設定：URL 需帶 ?user=<ListenBrainz使用者名稱>',
       noListensYet: '還沒有任何收聽記錄',
-      connectingRetry: '連線中…稍後自動重試', connecting: '連線中…',
+      connecting: '連線中…', cantConnect: '暫時連不上', retryLater: '稍後自動重試',
+      commentFailed: '沒送出去，請重試',
       pageViews: n => `頁面瀏覽次數：${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} 次播放`,
     },
@@ -932,7 +956,8 @@
       noSyncedLyrics: '同期歌詞はありません',
       notConfigured: 'ページが設定されていません：URLに ?user=<ListenBrainzのユーザ名> が必要です',
       noListensYet: 'まだ再生履歴がありません',
-      connectingRetry: '接続中…自動で再試行します', connecting: '接続中…',
+      connecting: '接続中…', cantConnect: '今は接続できません', retryLater: '後で自動的に再試行します',
+      commentFailed: '送信できませんでした。もう一度お試しください',
       pageViews: n => `ページビュー：${n}`,
       artistPlayCount: (name, n) => `${name} · ${n}回再生`,
     },
@@ -966,7 +991,8 @@
       noSyncedLyrics: '동기화된 가사 없음',
       notConfigured: '페이지가 설정되지 않았습니다: URL에 ?user=<ListenBrainz 사용자 이름>이 필요합니다',
       noListensYet: '아직 재생 기록이 없습니다',
-      connectingRetry: '연결 중… 자동으로 다시 시도합니다', connecting: '연결 중…',
+      connecting: '연결 중…', cantConnect: '지금은 연결할 수 없습니다', retryLater: '잠시 후 자동으로 다시 시도합니다',
+      commentFailed: '보내지 못했습니다. 다시 시도해 주세요',
       pageViews: n => `페이지 조회수: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n}회 재생`,
     },
@@ -1000,7 +1026,8 @@
       noSyncedLyrics: 'Sin letra sincronizada',
       notConfigured: 'Página sin configurar: la URL necesita ?user=<nombre de usuario de ListenBrainz>',
       noListensYet: 'Aún no hay historial de escucha',
-      connectingRetry: 'Conectando… se reintentará automáticamente', connecting: 'Conectando…',
+      connecting: 'Conectando…', cantConnect: 'No se puede conectar ahora', retryLater: 'Se reintentará automáticamente',
+      commentFailed: 'No se pudo enviar. Inténtalo de nuevo',
       pageViews: n => `Visitas a la página: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${n === 1 ? 'reproducción' : 'reproducciones'}`,
     },
@@ -1034,7 +1061,8 @@
       noSyncedLyrics: 'Pas de paroles synchronisées',
       notConfigured: 'Page non configurée\u00a0: l’URL doit contenir ?user=<nom d’utilisateur ListenBrainz>',
       noListensYet: 'Aucun historique d’écoute pour l’instant',
-      connectingRetry: 'Connexion… nouvel essai automatique', connecting: 'Connexion…',
+      connecting: 'Connexion…', cantConnect: 'Connexion impossible pour l’instant', retryLater: 'Nouvel essai automatique bientôt',
+      commentFailed: 'Échec de l’envoi. Réessayez',
       pageViews: n => `Vues de la page\u00a0: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${n <= 1 ? 'écoute' : 'écoutes'}`,
     },
@@ -1068,7 +1096,8 @@
       noSyncedLyrics: 'Kein synchronisierter Liedtext',
       notConfigured: 'Seite nicht eingerichtet: Die URL braucht ?user=<ListenBrainz-Benutzername>',
       noListensYet: 'Noch kein Hörverlauf',
-      connectingRetry: 'Verbinden … neuer Versuch folgt automatisch', connecting: 'Verbinden …',
+      connecting: 'Verbinden …', cantConnect: 'Gerade keine Verbindung', retryLater: 'Neuer Versuch folgt automatisch',
+      commentFailed: 'Senden fehlgeschlagen. Versuch es erneut',
       pageViews: n => `Seitenaufrufe: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${n === 1 ? 'Wiedergabe' : 'Wiedergaben'}`,
     },
@@ -1102,7 +1131,8 @@
       noSyncedLyrics: 'Nessun testo sincronizzato',
       notConfigured: 'Pagina non configurata: l’URL deve contenere ?user=<nome utente ListenBrainz>',
       noListensYet: 'Ancora nessun ascolto',
-      connectingRetry: 'Connessione… nuovo tentativo automatico', connecting: 'Connessione…',
+      connecting: 'Connessione…', cantConnect: 'Al momento non si collega', retryLater: 'Nuovo tentativo automatico a breve',
+      commentFailed: 'Impossibile inviare. Riprova',
       pageViews: n => `Visualizzazioni: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${n === 1 ? 'ascolto' : 'ascolti'}`,
     },
@@ -1136,7 +1166,8 @@
       noSyncedLyrics: 'Sem letra sincronizada',
       notConfigured: 'Página não configurada: a URL precisa conter ?user=<nome de usuário do ListenBrainz>',
       noListensYet: 'Nenhuma reprodução ainda',
-      connectingRetry: 'Conectando… nova tentativa automática', connecting: 'Conectando…',
+      connecting: 'Conectando…', cantConnect: 'Não foi possível conectar agora', retryLater: 'Nova tentativa automática em breve',
+      commentFailed: 'Não foi possível enviar. Tente de novo',
       pageViews: n => `Visualizações: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${n <= 1 ? 'reprodução' : 'reproduções'}`,
     },
@@ -1170,7 +1201,8 @@
       noSyncedLyrics: 'Không có lời đồng bộ',
       notConfigured: 'Trang chưa được thiết lập: URL cần có ?user=<tên người dùng ListenBrainz>',
       noListensYet: 'Chưa có lượt nghe nào',
-      connectingRetry: 'Đang kết nối… sẽ tự thử lại', connecting: 'Đang kết nối…',
+      connecting: 'Đang kết nối…', cantConnect: 'Tạm thời không kết nối được', retryLater: 'Sẽ tự động thử lại sau',
+      commentFailed: 'Không gửi được, hãy thử lại',
       pageViews: n => `Lượt xem: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} lượt phát`,
     },
@@ -1204,7 +1236,8 @@
       noSyncedLyrics: 'Нет синхронизированного текста',
       notConfigured: 'Страница не настроена: в URL нужен ?user=<имя пользователя ListenBrainz>',
       noListensYet: 'Прослушиваний пока нет',
-      connectingRetry: 'Подключение… повторим автоматически', connecting: 'Подключение…',
+      connecting: 'Подключение…', cantConnect: 'Сейчас не удается подключиться', retryLater: 'Повторим автоматически',
+      commentFailed: 'Не удалось отправить. Повторите попытку',
       pageViews: n => `Просмотров: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${ruPlural(n, 'прослушивание', 'прослушивания', 'прослушиваний')}`,
     },
@@ -1238,7 +1271,8 @@
       noSyncedLyrics: 'Немає синхронізованого тексту',
       notConfigured: 'Сторінку не налаштовано: в URL потрібен ?user=<імʼя користувача ListenBrainz>',
       noListensYet: 'Прослуховувань ще немає',
-      connectingRetry: 'Зʼєднання… повторимо автоматично', connecting: 'Зʼєднання…',
+      connecting: 'Зʼєднання…', cantConnect: 'Наразі не вдається підʼєднатися', retryLater: 'Спробуємо ще раз автоматично',
+      commentFailed: 'Не вдалося надіслати. Повторіть спробу',
       pageViews: n => `Переглядів: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} ${ruPlural(n, 'прослуховування', 'прослуховування', 'прослуховувань')}`,
     },
@@ -1272,7 +1306,8 @@
       noSyncedLyrics: 'ไม่มีเนื้อเพลงที่ตรงจังหวะ',
       notConfigured: 'ยังไม่ได้ตั้งค่าหน้านี้: URL ต้องมี ?user=<ชื่อผู้ใช้ ListenBrainz>',
       noListensYet: 'ยังไม่มีประวัติการฟัง',
-      connectingRetry: 'กำลังเชื่อมต่อ… จะลองใหม่อัตโนมัติ', connecting: 'กำลังเชื่อมต่อ…',
+      connecting: 'กำลังเชื่อมต่อ…', cantConnect: 'เชื่อมต่อไม่ได้ในขณะนี้', retryLater: 'จะลองใหม่อัตโนมัติในภายหลัง',
+      commentFailed: 'ส่งไม่สำเร็จ โปรดลองอีกครั้ง',
       pageViews: n => `ยอดเข้าชม: ${n}`,
       artistPlayCount: (name, n) => `${name} · เล่น ${n} ครั้ง`,
     },
@@ -1306,7 +1341,8 @@
       noSyncedLyrics: 'Eşzamanlı şarkı sözü yok',
       notConfigured: 'Sayfa ayarlanmamış: URL’de ?user=<ListenBrainz kullanıcı adı> olmalı',
       noListensYet: 'Henüz dinleme geçmişi yok',
-      connectingRetry: 'Bağlanıyor… otomatik olarak yeniden denenecek', connecting: 'Bağlanıyor…',
+      connecting: 'Bağlanıyor…', cantConnect: 'Şu an bağlanılamıyor', retryLater: 'Otomatik olarak yeniden denenecek',
+      commentFailed: 'Gönderilemedi. Yeniden deneyin',
       pageViews: n => `Sayfa görüntüleme: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} dinleme`,
     },
@@ -1340,7 +1376,8 @@
       noSyncedLyrics: 'सिंक बोल नहीं हैं',
       notConfigured: 'पेज सेट अप नहीं है : URL में ?user=<ListenBrainz यूज़रनेम> होना चाहिए',
       noListensYet: 'अभी सुनने की हिस्ट्री नहीं है',
-      connectingRetry: 'कनेक्ट हो रहा है… अपने-आप फिर कोशिश होगी', connecting: 'कनेक्ट हो रहा है…',
+      connecting: 'कनेक्ट हो रहा है…', cantConnect: 'अभी कनेक्ट नहीं हो पा रहा', retryLater: 'बाद में अपने-आप फिर कोशिश होगी',
+      commentFailed: 'भेजा नहीं जा सका। फिर कोशिश करें',
       pageViews: n => `पेज व्यू : ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} प्ले`,
     },
@@ -1372,7 +1409,8 @@
       nothingPlaying: 'Nothing playing', quietRightNow: "It's quiet right now",
       notConfigured: 'Page not configured: URL needs ?user=<ListenBrainz username>',
       noListensYet: 'No listening history yet',
-      connectingRetry: 'Connecting… will retry automatically', connecting: 'Connecting…',
+      connecting: 'Connecting…', cantConnect: 'Can’t connect right now', retryLater: 'Will retry automatically',
+      commentFailed: 'Couldn’t send. Try again',
       pageViews: n => `Page views: ${n}`,
       artistPlayCount: (name, n) => `${name} · ${n} plays`,
     },
@@ -2106,6 +2144,7 @@
   let lastIdleKey = null, lastIdleConnecting = false;
   function paintIdle(msgKey, connecting) {
     lastIdleKey = msgKey; lastIdleConnecting = !!connecting;
+    const firstTry = msgKey === 'connecting'; // 第一轮还没回来,谈不上连不上
     el('status').classList.remove('live');
     el('status').classList.add('idle');
     el('status').classList.toggle('connecting', !!connecting);
@@ -2114,10 +2153,10 @@
     if (window.setVinylPlaying) window.setVinylPlaying(false);
     el('progress').classList.remove('is-live');
     document.title = t('docTitleIdle');
-    el('status-text').textContent = t('nothingPlaying');
+    el('status-text').textContent = t(connecting ? 'connecting' : 'nothingPlaying');
     el('device-icon').textContent = '';
-    el('title').textContent = t('quietRightNow');
-    el('artist').textContent = msgKey ? t(msgKey) : '';
+    el('title').textContent = !connecting ? t('quietRightNow') : firstTry ? '…' : t('cantConnect');
+    el('artist').textContent = msgKey && !firstTry ? t(msgKey) : '';
     el('album').textContent = '';
     setProgress(null);
     setLyrics(null, false, false);
@@ -2505,7 +2544,10 @@
     // 但首屏的“更新中…”不能一直挂着，把缓存那首按上次播放正常显示（后台继续重试）。连着 3 轮(半分钟)都取不到,
     // 屏上的「正在播放」退回「上次播放」,别让进度条和歌词一路走到歌曲结尾。
     nullStreak++;
-    if (!everRendered) paintIdle('connectingRetry', true);
+    if (!everRendered) {
+      // 已经确认过「没在听歌」的,跟上面一样连着 3 轮取不到才改口。
+      if (lastIdleKey !== 'noListensYet' || nullStreak >= 3) paintIdle('retryLater', true);
+    }
     else { await revertStale(); if (nullStreak >= 3) await demoteLive(); }
   }
 
@@ -2766,7 +2808,8 @@
   // .comments-wrap 上方注释)。跟历史列表共用 60s 刷新节奏(见 bootstrap),不单独起轮询。
   (function initComments() {
     const wrap = el('comments-wrap'), box = el('comments'), form = el('comment-form'),
-          nameInput = el('comment-name'), textInput = el('comment-text'), submitBtn = el('comment-submit');
+          nameInput = el('comment-name'), textInput = el('comment-text'), submitBtn = el('comment-submit'),
+          errorEl = el('comment-error');
     if (!wrap || !box || !form || !RELAY || !moduleConfig.comments) return;
     let sig = '', lastItems = null;
     function render(items) {
@@ -2806,10 +2849,12 @@
       const text = textInput.value.trim();
       if (!text) return;
       submitBtn.disabled = true;
+      let sent = false;
       try {
         const d = await postJSON(`${RELAY}/comments`, { name: nameInput.value.trim(), text }, 6000);
-        if (d && d.ok && Array.isArray(d.items)) { textInput.value = ''; render(d.items); }
+        if (d && d.ok && Array.isArray(d.items)) { sent = true; textInput.value = ''; render(d.items); }
       } catch (e) {}
+      errorEl.classList.toggle('hidden', sent); // 没成:输入框里的字留着,可以直接重发
       submitBtn.disabled = false;
     });
     window.__fetchComments = fetchComments;
