@@ -376,7 +376,8 @@
   /* 每个歌词行可含三小行：罗马音(上)/原文(中)/翻译(下)。原文可逐字(yrc)或整行高亮。 */
   /* 卡拉OK式景深:当前行放大+满不透明度做视觉焦点,相邻±1行次之,更远的行更淡——
      配合 .lyrics 已有的顶部/底部渐隐遮罩,读起来像"聚焦在当前句"而不是一排等权重的字。 */
-  .lrc-line { padding: 6px 0; transition: opacity .3s ease, transform .3s ease; opacity: .35; overflow-wrap: anywhere; }
+  /* 左右各留 2%:当前句绕正中放大 1.04 倍,占满整行的句子不留边会被 .lyrics 两边各切掉一点。 */
+  .lrc-line { padding: 6px 2%; transition: opacity .3s ease, transform .3s ease; opacity: .35; overflow-wrap: anywhere; }
   .lrc-line.lrc-near { opacity: .6; }
   .lrc-line.active { opacity: 1; transform: scale(1.04); transform-origin: center; }
   @media (prefers-reduced-motion: reduce) { .lrc-line.active { transform: none; } }

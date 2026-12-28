@@ -436,11 +436,12 @@
      配合 .lyrics 已有的顶部/底部渐隐遮罩,读起来像"聚焦在当前句"。 */
   .lyrics { text-align: left; } /* AM 歌词是左对齐排版,盖掉 .card 的全局 center */
   .lrc-line { --d: 6; padding: 10px 0;
+    transform-origin: left center; /* 写在这里而不是 .active 上:去掉 .active 时原点不能跳回正中,否则还没缩回去的那句会左移、被 .lyrics 切掉 */
     transition: opacity .3s ease, transform .3s ease, filter .3s ease;
     opacity: max(.35, calc(.55 - var(--d) * .05));
     filter: blur(min(calc(var(--d) * 1.1px), 4px));
     overflow-wrap: anywhere; }
-  .lrc-line.active { opacity: 1; filter: blur(0); transform: scale(1.02); transform-origin: left center; }
+  .lrc-line.active { opacity: 1; filter: blur(0); transform: scale(1.02); }
   @media (prefers-reduced-motion: reduce) {
     .lrc-line, .lrc-line.active { filter: none; }
     .lrc-line.active { transform: none; }
