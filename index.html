@@ -837,7 +837,8 @@
   <div class="np">
   <div id="art-wrap" class="art-wrap">
     <div class="disc"></div>
-    <img id="art" class="art" alt="" referrerpolicy="no-referrer">
+    <!-- src 不能空着或摘掉:没有 src 的图会画占位边框,黑胶模式下圆形裁成四段白弧。 -->
+    <img id="art" class="art" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" referrerpolicy="no-referrer">
     <svg class="tonearm" viewBox="0 0 118 40" aria-hidden="true">
       <polyline points="8,32 54,9 112,17"/>
       <circle cx="8" cy="32" r="4.5"/>
@@ -1750,6 +1751,9 @@
 
   let curKey = '';
   let lastAppliedArt = ''; // 当前实际显示在 #art 上的封面 URL,见 paint() 里换歌封面纠正逻辑
+  // 没封面和封面加载失败都换回 HTML 里那张透明占位图,露出 .art 自己的底色。
+  const NO_ART = el('art').getAttribute('src');
+  el('art').addEventListener('error', () => { if (el('art').getAttribute('src') !== NO_ART) el('art').src = NO_ART; });
   // 已经为这个 key 尝试过客户端 iTunes 兜底(不管拿没拿到结果),不用重复请求——单独用
   // 这个变量记账、不能看 sameTrack:首屏"先用本地缓存秒渲染一次、真实数据紧接着又渲染
   // 同一首歌"这个时序下,第二次调用 sameTrack 已经是 true 了,如果兜底请求也挂在
@@ -1844,7 +1848,7 @@
       clearArtTimer = setTimeout(() => {
         clearArtTimer = null;
         if (curKey === forKey && artResolvedKey !== forKey) {
-          imgEl.removeAttribute('src');
+          imgEl.src = NO_ART;
           lastAppliedArt = '';
           setArtBlur('');
         }
